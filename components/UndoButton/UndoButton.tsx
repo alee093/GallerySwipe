@@ -1,28 +1,28 @@
 import { Pressable, Text } from "react-native";
-import { styles } from "./AppButton.styles";
+import { Ionicons } from "@expo/vector-icons";
+import { colors } from "@/constants/theme";
+import { styles } from "./UndoButton.styles";
 
 type Props = {
   title: string;
   onPress: () => void;
-  variant?: "primary" | "danger";
 };
 
-export default function AppButton({
-  title,
-  onPress,
-  variant = "primary",
-}: Props) {
+export default function UndoButton({ title, onPress }: Props) {
   return (
     <Pressable
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        variant === "danger"
-          ? styles.danger
-          : styles.primary,
         pressed && styles.pressed,
       ]}
     >
+      <Ionicons
+        name="arrow-undo"
+        size={16}
+        color={colors.textPrimary}
+      />
+
       <Text style={styles.text}>
         {title}
       </Text>

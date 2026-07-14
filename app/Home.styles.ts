@@ -1,43 +1,33 @@
 import { StyleSheet } from "react-native";
+import { colors, spacing, typography } from "@/constants/theme";
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#111",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: colors.background,
+
+    paddingHorizontal: spacing.xl,
+
+    paddingTop: 80,
+    justifyContent: "flex-start",
   },
 
-  loadingContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+  logo: {
+    color: colors.textPrimary,
+    fontSize: typography.size.xxl,
+    fontWeight: typography.weight.bold,
+    letterSpacing: -0.5,
+
+    marginBottom: spacing.xl,
   },
 
-  finishContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-  },
+  description: {
+    color: colors.textSecondary,
 
-  title: {
-    fontSize: 32,
-    fontWeight: "bold",
-    marginBottom: 20,
-  },
+    fontSize: typography.size.md,
 
-  info: {
-    fontSize: 20,
-    marginBottom: 10,
-  },
+    marginBottom: 50,
 
-  infoLast: {
-    fontSize: 20,
-    marginBottom: 30,
-  },
-
-  loadingText: {
-    fontSize: 18,
+    lineHeight: 28,
   },
 });

@@ -13,22 +13,31 @@ import {
   GestureDetector,
 } from "react-native-gesture-handler";
 import SwipeCard from "../SwipeCard/SwipeCard";
+import { colors } from "@/constants/theme";
 import { styles } from "./SwipeDeck.styles";
 
-const SWIPE_THRESHOLD = 170;
+const SWIPE_THRESHOLD = 100;
 
 type Props = {
   currentUri: string;
   nextUri?: string;
-  onKeep: () => void;
-  onDelete: () => void;
+  
+  positiveText?: string;
+  negativeText?: string;
+
+  onPositive: () => void;
+  onNegative: () => void;
+
 };
 
 export default function SwipeDeck({
   currentUri,
   nextUri,
-  onKeep,
-  onDelete,
+
+  positiveText = "KEEP",
+  negativeText = "DELETE",
+  onPositive,
+  onNegative
 }: Props) {
   const translateX = useSharedValue(0);
   const isAnimatingAway = useSharedValue(false);
@@ -49,7 +58,7 @@ export default function SwipeDeck({
           1000,
           { duration: 250 },
           () => {
-            runOnJS(onKeep)();
+            runOnJS(onPositive)();
           }
         );
       } else if (translateX.value < -SWIPE_THRESHOLD) {
@@ -59,7 +68,7 @@ export default function SwipeDeck({
           -1000,
           { duration: 250 },
           () => {
-            runOnJS(onDelete)();
+            runOnJS(onNegative)();
           }
         );
       } else {
@@ -74,11 +83,11 @@ export default function SwipeDeck({
       translateX.value,
       [-200, -50, 0, 50, 200],
       [
-        "#ff3b30",
-        "#ff8a80",
+        colors.danger,
+        colors.danger,
         "#000000",
-        "#81c784",
-        "#34c759",
+        colors.success,
+        colors.success,
       ]
     );
 
@@ -184,7 +193,7 @@ export default function SwipeDeck({
               keepStyle,
             ]}
           >
-            KEEP
+            {positiveText}
           </Animated.Text>
 
           <Animated.Text
@@ -193,10 +202,13 @@ export default function SwipeDeck({
               deleteStyle,
             ]}
           >
-            DELETE
+            {negativeText}
           </Animated.Text>
         </Animated.View>
       </GestureDetector>
+      <View>
+        
+      </View>
     </View>
   );
 }
