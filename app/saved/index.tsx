@@ -60,6 +60,7 @@ export default function Saved() {
         data={savedPhotos}
         numColumns={3}
         keyExtractor={(item) => item.id}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
         renderItem={({ item, index }) => (
           <Pressable
             style={styles.pressable}

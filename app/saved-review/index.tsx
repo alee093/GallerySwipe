@@ -1,14 +1,17 @@
 import { useLocalSearchParams, router } from "expo-router";
 import { View, Text } from "react-native";
 import { useMemo, useState, useEffect } from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import SwipeDeck from "@/components/SwipeDeck/SwipeDeck";
+import BackButton from "@/components/BackButton/BackButton";
 import { useGalleryContext } from "@/providers/GalleryProvider";
 
 import { styles } from "./SavedReview.styles";
 
 export default function SavedReview() {
   const { index } = useLocalSearchParams();
+  const insets = useSafeAreaInsets();
 
   const {
     photos,
@@ -56,7 +59,11 @@ export default function SavedReview() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.counter}>
+      <View style={[styles.backWrap, { top: insets.top + 12 }]}>
+        <BackButton />
+      </View>
+
+      <Text style={[styles.counter, { top: insets.top + 20 }]}>
         {currentIndex + 1} / {savedPhotos.length}
       </Text>
 

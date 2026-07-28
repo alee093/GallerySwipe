@@ -205,7 +205,7 @@ export default function Swipe() {
         }
       />
 
-      <View style={styles.buttonsContainer}>
+      <View style={[styles.buttonsContainer, { paddingBottom: insets.bottom + 16 }]}>
         <DeleteButton
           title={`Delete (${session.photosToDelete.length})`}
           variant="danger"

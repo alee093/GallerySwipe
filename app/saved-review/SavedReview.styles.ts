@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { colors, typography } from "@/constants/theme";
+import { colors, spacing, typography } from "@/constants/theme";
 
 export const styles = StyleSheet.create({
   container: {
@@ -9,9 +9,14 @@ export const styles = StyleSheet.create({
     alignItems: "center",
   },
 
+  backWrap: {
+    position: "absolute",
+    left: spacing.lg,
+    zIndex: 10,
+  },
+
   counter: {
     position: "absolute",
-    top: 70,
     color: colors.textPrimary,
     fontSize: typography.size.md,
     fontWeight: typography.weight.medium,

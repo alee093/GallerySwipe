@@ -27,7 +27,7 @@ export default function Settings() {
   useState(false);
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
+    <View style={[styles.container, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24 }]}>
       <View style={styles.topBar}>
         <BackButton />
         <Text style={styles.title}>

@@ -5,11 +5,6 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
-
-    paddingHorizontal: spacing.xl,
-
-    paddingTop: 80,
-    justifyContent: "flex-start",
   },
 
   logo: {
